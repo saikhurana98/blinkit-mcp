@@ -3,6 +3,7 @@ from .services.search import SearchService
 from .services.location import LocationService
 from .services.cart import CartService
 from .services.checkout import CheckoutService
+from .services.tracking import OrderTrackingService
 
 
 class BlinkitOrder:
@@ -18,6 +19,7 @@ class BlinkitOrder:
         self.location_service = LocationService(page, self)
         self.cart_service = CartService(page, self)
         self.checkout_service = CheckoutService(page, self)
+        self.tracking_service = OrderTrackingService(page, self)
 
         # Attach blocking listener for debugging specific relevant errors
         self.page.on("response", self._handle_response)
@@ -69,6 +71,10 @@ class BlinkitOrder:
 
     async def get_cart_items(self):
         return await self.cart_service.get_cart_items()
+
+    # --- Order Tracking Delegate ---
+    async def check_order_status(self) -> str:
+        return await self.tracking_service.check_order_status()
 
     # --- Checkout Delegate ---
     async def place_order(self):
