@@ -311,3 +311,10 @@ async def pay_now() -> str:
     with redirect_stdout(f):
         await ctx.order.click_pay_now()
     return f.getvalue()
+
+
+@mcp.tool()
+async def check_order_status() -> str:
+    """Navigate to the Blinkit orders page and return the status of recent orders (live tracking, delivery ETA, items, etc.)."""
+    await ctx.ensure_started()
+    return await ctx.order.check_order_status()
